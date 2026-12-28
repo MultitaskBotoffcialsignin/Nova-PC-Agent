@@ -4,47 +4,54 @@
 
 Nova PC Agent is an AI-powered Windows assistant project designed to carry out useful computer tasks from natural-language instructions, while keeping the user in control.
 
+## Starter Features
+
+- Local HTTP agent bound to `127.0.0.1` only
+- Token-protected command endpoint
+- Launch approved apps: Notepad, Calculator, and Paint
+- Safety policy checks each request before the agent acts
+- Simple health endpoint and console logging
+- No arbitrary shell command execution
+
 ## Planned Features
 
-- Launch Windows applications
-- Help navigate websites and search the web
-- Find files and create folders
-- Assist with building websites and software projects
-- Connect to an AI command interface
-- Provide a web-based control panel
-- Record activity and command logs
+- AI command interpretation
+- Website navigation and web search
+- File discovery and project creation
+- Web control panel
+- External assistant / plugin integration
+- A stronger watchdog running independently from the agent process
 
-## Independent Safety Watchdog
+## Safety
 
-Safety is a core part of the project design. The planned watchdog is intended to operate separately from the AI command system and help protect the user's computer.
+The starter version is intentionally limited. It accepts only an allowlisted `launch` action and known app names, uses `spawn` with `shell: false`, and listens on localhost only. Do not expose the agent directly to the internet.
 
-Planned safeguards include:
+The current watchdog is a separate policy module in the codebase, but it is not yet an independent OS process or tamper-proof security service. A stronger independently running watchdog and user-controlled emergency disconnect are planned.
 
-- Block actions that violate configured safety rules
-- Disconnect the AI control session when a violation is detected
-- Keep a user-controlled emergency disconnect
-- Require confirmation for sensitive actions, such as deleting files or installing software
-- Avoid unrestricted execution of arbitrary shell commands
+## Setup (Windows)
 
-## Project Components
+1. Install Node.js 20 or newer.
+2. Download or clone this repository to your PC.
+3. Copy `.env.example` to a new file named `.env`.
+4. Put a long private random value in `NOVA_AGENT_TOKEN` in `.env` (at least 24 characters). Never publish `.env` or share the token.
+5. Open Command Prompt in the project folder and run:
 
-- **Windows Local Agent** — receives approved tasks and performs local actions
-- **AI Command System** — interprets natural-language requests
-- **Web Control Panel** — provides a way to send commands and view status
-- **Safety Watchdog** — independently monitors and can revoke AI control
-- **Integration Layer** — planned connection to external assistants and plugins
+   ```bat
+   npm run check
+   npm start
+   ```
 
-## Requirements
+The agent should report that it is listening on `http://127.0.0.1:4317`. Press `Ctrl+C` to stop it.
 
-Planned initial platform:
+## Test the Health Endpoint
 
-- Windows PC
-- Node.js
-- Internet connection for online AI and web features
+With the agent running, open this address in your browser:
+
+`http://127.0.0.1:4317/health`
 
 ## Project Status
 
-🚧 **In development.** Features listed above are planned and may not be implemented yet.
+🚧 **Early starter scaffold.** Only the local, token-protected allowlisted app-launch feature is implemented. AI, browser control, remote access, website UI, and a truly independent watchdog are not implemented yet.
 
 ## Vision
 
