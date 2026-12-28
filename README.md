@@ -19,7 +19,7 @@ Nova PC Agent is an AI-powered Windows assistant project designed to carry out u
 - Website navigation and web search
 - File discovery and project creation
 - Web control panel
-- External assistant / plugin integration
+- External assistant / plugin integration (relay scaffold added; not connected yet)
 - A stronger watchdog running independently from the agent process
 
 ## Safety
@@ -51,7 +51,7 @@ With the agent running, open this address in your browser:
 
 ## Project Status
 
-🚧 **Early starter scaffold.** Only the local, token-protected allowlisted app-launch feature is implemented. AI, browser control, remote access, website UI, and a truly independent watchdog are not implemented yet.
+🚧 **Early starter scaffold.** Only the local, token-protected allowlisted app-launch feature is implemented. AI, browser control, website UI, and a truly independent watchdog are not implemented yet. A Cloudflare relay queue scaffold is in `relay/`, but the PC polling client and assistant/plugin integration are not implemented; do not deploy it as a finished remote-control system.
 
 ## Vision
 
