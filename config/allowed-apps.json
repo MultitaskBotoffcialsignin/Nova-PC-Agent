@@ -1,0 +1,14 @@
+{
+  "notepad": {
+    "command": "notepad.exe",
+    "args": []
+  },
+  "calculator": {
+    "command": "calc.exe",
+    "args": []
+  },
+  "paint": {
+    "command": "mspaint.exe",
+    "args": []
+  }
+}
